@@ -1,0 +1,28 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/local.php
+config/secrets.php
+*.pem
+*.key
+
+# Runtime and logs
+/logs/
+/tmp/
+/cache/
+*.log
+
+# User-generated files and private uploads
+/uploads/
+/storage/
+/private-storage/
+
+# Local development / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies/build outputs are not approved by default.
+# If later approved, add their generated directories here explicitly.

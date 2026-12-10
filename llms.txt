@@ -1,0 +1,17 @@
+# Clarity Media Place
+
+> Creative portfolio, ordering, and client-continuity platform.
+
+## Project guidance
+- [Agent instructions](AGENTS.md): authoritative working rules for AI agents and coding assistants.
+- [Project scope](docs/PROJECT.md): purpose, V1 scope, user groups, and open requirements.
+- [Technical conventions](docs/CONVENTIONS.md): approved stack and security/coding baseline.
+- [Project state](docs/STATE.md): current phase and approval status.
+- [Backlog](docs/TODO.md): planned and deferred work.
+- [Architecture decisions](docs/DECISIONS.md): owner-confirmed decisions and rationale.
+
+## Technology constraints
+Native PHP, MySQL, HTML5, CSS3, Bootstrap, and JavaScript. No frameworks, build tools, or external dependencies without explicit owner approval.
+
+## Current status
+Requirements clarification is complete at the conversation level. Consolidated V1 requirements and Phase 1 deliverables are awaiting owner approval. No application implementation is authorized yet.
