@@ -10,10 +10,11 @@ Clarity Media Place is a creative studio web platform for showcasing completed b
 - Current status: [`docs/STATE.md`](docs/STATE.md)
 - Backlog: [`docs/TODO.md`](docs/TODO.md)
 - Architecture decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md)
+- Render deployment preparation: [`docs/RENDER_DEPLOYMENT.md`](docs/RENDER_DEPLOYMENT.md)
 
 ## Current status
 
-Requirements clarification is complete at the conversation level. The consolidated Version 1 requirements and Phase 1 plan are awaiting the project owner's review and approval. No application code has been authorized.
+Render runtime preparation is complete, but no Render service or production database has been created. The local MySQL schema import is still awaiting owner approval. The phase status in `AGENTS.md` and `docs/STATE.md` conflicts and remains to be clarified.
 
 ## Technology contract
 

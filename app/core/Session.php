@@ -11,10 +11,18 @@ final class Session
         }
 
         session_name($config['session_name']);
+        $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+
+        // Render terminates TLS at its edge and forwards the original scheme in this header.
+        if (getenv('RENDER') === 'true') {
+            $forwardedProto = strtolower(trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+            $isHttps = $isHttps || $forwardedProto === 'https';
+        }
+
         session_set_cookie_params([
             'lifetime' => $config['session_lifetime'],
             'path' => '/',
-            'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'secure' => $isHttps,
             'httponly' => true,
             'samesite' => 'Lax',
         ]);

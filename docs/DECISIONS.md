@@ -242,3 +242,11 @@ This register captures decisions confirmed by the project owner during requireme
 - **Decision:** Store private files outside the public web root and deliver them only through authorized PHP paths.
 - **Rationale:** Prevents direct URL access and supports least-privilege download control.
 - **Alternative considered:** Public storage with web-server denial or guessable public URLs.
+
+## D-033 — Render deployment target
+
+- **Status:** Confirmed for deployment preparation; database provider remains open
+- **Decision:** Prepare the application for Render as a Docker-based PHP web service. Continue using MySQL 8 and store private uploads on persistent storage outside the public document root.
+- **Rationale:** Render runs PHP applications through Docker, while the project technology contract requires PHP and MySQL. The service needs persistent storage for client uploads.
+- **Alternative considered:** A native PHP runtime or replacing MySQL with Render-managed PostgreSQL; neither fits the current Render/runtime and database decisions.
+- **Open details:** MySQL host/provider, persistent-disk size, production credentials, and the initial Super Administrator setup process.
