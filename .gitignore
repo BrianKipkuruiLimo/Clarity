@@ -26,3 +26,9 @@ Thumbs.db
 
 # Dependencies/build outputs are not approved by default.
 # If later approved, add their generated directories here explicitly.
+
+# Backups made by bin/backup.php
+/backups/
+
+# Local run data from bin/local.sh (passwords, app key, uploads)
+/.local/

@@ -2,45 +2,37 @@
 
 Items are grouped by planning status. Nothing in this backlog authorizes implementation by itself.
 
-## Immediate — before Phase 1
+## V1 — done (awaiting owner review)
 
-- [x] Review and approve the consolidated V1 requirements.
-- [x] Review and approve Phase 1 deliverables.
-- [x] Confirm the initial hosting/runtime environment: latest PHP, MySQL 8.0, Bootstrap 5.3.3, UTC.
-- [x] Confirm the proposed repository layout as the application layout.
+- [x] Requirements, architecture and decisions on every open specification item (D-034 to D-051).
+- [x] Phases 1–10 implemented and verified locally (docs/COMPLETION-REPORT.md).
+- [x] Gallery consent controls implemented and tested (D-041).
+- [x] Backup script and restore procedure, restore tested (docs/BACKUP.md).
+- [x] Manual acceptance checklist (docs/TEST-CHECKLIST.md).
+- [x] Automated end-to-end tests (`tests/run.sh`, 582 checks).
 
-## Phase 1 — requirements and architecture (proposed)
+## V1 — needs the project owner
 
-- [x] Produce a complete Software Requirements Specification.
-- [x] Define system context and module architecture.
-- [ ] Define company/studio, Super Administrator, designer, and client account relationships.
-- [ ] Define designer permission matrix and assignment rules.
-- [x] Design the MySQL entity relationship model.
-- [x] Specify OTP issuance, SMS delivery, expiry, throttling, verification, and account recovery.
-- [x] Specify quotation negotiation, revision, acceptance, and order conversion.
-- [x] Specify order status transitions and audit history.
-- [ ] Execute and verify project/gallery consent controls.
-- [x] Specify file storage, private delivery, versioning, and download requests.
-- [ ] Implement backup and restoration procedure if future approved.
-- [x] Specify manual payment recording and future M-Pesa extension points.
-- [x] Specify notification channels and provider-independent delivery adapters.
-- [x] Specify unmoderated customer ratings and comments.
-- [ ] Execute and verify page-by-page UI/UX behavior.
-- [x] Produce security and privacy requirements.
-- [x] Update architecture and decision documentation after approval.
+- [ ] Approve or change the gallery consent wording; ideally a Data Protection Act check (D-041).
+- [ ] Confirm the MySQL host and the Render persistent disk for `STORAGE_PATH` (D-043). The `php:8.6-apache` image tag exists (checked 2026-12-18).
+- [ ] Provide SMTP credentials (email) and, optionally, an SMS provider (access codes).
+- [ ] Confirm implementation details D-046 to D-051.
+- [ ] Walk through docs/TEST-CHECKLIST.md, including the browser-only checks (layout on phones, accessibility).
+- [ ] Review and commit the working tree.
 
-## Later implementation planning
+## Before going live
 
-- [ ] Define database migration and deployment process.
-- [ ] Define test strategy and acceptance criteria.
-- [ ] Define backup and restoration test procedure.
-- [ ] Define production monitoring and operational logging.
-- [ ] Define accessibility and responsive-browser test coverage.
+- [ ] Build the Docker image and deploy to a staging environment; run the checklist there over HTTPS.
+- [ ] Create the real Super Administrator with `php bin/create-super-admin.php` (never load the demo seeds).
+- [ ] Schedule `bin/backup.php` daily with off-server copies; test one restore.
+- [ ] Decide on production monitoring and where PHP error logs go.
+- [ ] Optionally run `tests/run.sh` in a CI job on every push (needs a runner with Docker).
 
 ## Deferred / future versions
 
-- [ ] Actual M-Pesa Daraja integration.
-- [ ] Consider additional roles and finer-grained team administration if required.
-- [ ] Revisit gallery consent and publishing workflow if business policy changes.
-- [ ] Revisit self-service historical file downloads if approved.
-- [ ] Consider internal messaging only if the project owner later requests it.
+- [ ] Actual M-Pesa Daraja integration (payments already record a source and reference, so an integration adds a new source).
+- [ ] Self-service password reset by email, if wanted.
+- [ ] Self-service historical file downloads, if approved.
+- [ ] Internal messaging only if the project owner later requests it.
+- [ ] Additional roles or finer-grained team administration if required.
+- [ ] Blog/video/podcast content module (kept on the `cms-module` branch, D-045).

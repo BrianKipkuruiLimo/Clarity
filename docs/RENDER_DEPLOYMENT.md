@@ -40,7 +40,7 @@ Set these in Render's Environment settings:
 | `APP_ENV` | `production` |
 | `APP_NAME` | `Clarity Media Place` |
 | `APP_URL` | The deployed HTTPS URL |
-| `APP_TIMEZONE` | `UTC` |
+| `APP_TIMEZONE` | Display time zone, e.g. `Africa/Nairobi` (storage is always UTC) |
 | `DB_HOST` | MySQL host name |
 | `DB_PORT` | MySQL port |
 | `DB_NAME` | `clarity_media_place` |
@@ -48,6 +48,10 @@ Set these in Render's Environment settings:
 | `DB_PASS` | Secret for the application account |
 | `SESSION_NAME` | `clarity_session` |
 | `SESSION_LIFETIME` | `7200` |
+| `SESSION_IDLE_TIMEOUT` | `1800` |
+| `APP_KEY` | 64 hex characters from `php -r 'echo bin2hex(random_bytes(32));'` (secret) |
+| `STORAGE_PATH` | `/var/www/html/storage/private` (on the persistent disk) |
+| `CLIENT_IP_HEADER` | Only after confirming which header Render sets with the real client IP |
 
 Configure SMS and email values only after their production delivery providers and credentials have been selected. Do not copy the placeholder values from `.env.example` into production.
 
@@ -57,7 +61,7 @@ The SMS adapter uses PHP cURL, which the image includes. The email adapter curre
 
 1. Select a MySQL 8 provider and configure network access so the Render service can reach it. Render does not provide managed MySQL. A custom MySQL service on Render requires its own persistent disk and regular `mysqldump` backups.
 2. Review and approve `database/schema.sql`, then apply it once to a new production database. It is not an idempotent migration script.
-3. Define a secure initial Super Administrator creation process. `database/seed.sql` only inserts a placeholder studio company and does not create a login account; do not run it unchanged.
+3. Create the Super Administrator from the Render Shell with `php bin/create-super-admin.php` (it prompts and hashes the password). Never load `database/seed-demo.sql` in production.
 4. Configure automated database and private-file backups and document restoration steps.
 5. Verify the database-backed gallery, authentication, authorization, orders, uploads, and private file access before using the public URL.
 

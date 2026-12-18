@@ -13,6 +13,7 @@ RUN apt-get update \
 
 COPY app/ /var/www/html/app/
 COPY public/ /var/www/html/public/
+COPY bin/ /var/www/html/bin/
 COPY docker/apache/ports.conf.template /etc/apache2/ports.conf.template
 COPY docker/apache/000-default.conf.template /etc/apache2/sites-available/000-default.conf.template
 COPY docker/php/production.ini /usr/local/etc/php/conf.d/zz-clarity-production.ini

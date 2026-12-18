@@ -86,4 +86,4 @@ Do not claim a feature, test, integration, or deployment is complete unless it h
 
 ## 8. Current project status
 
-The project is in requirements clarification / pre-Phase-1 planning. The initial twelve clarification questions and three follow-up architecture clarifications have been answered in conversation, but the consolidated V1 requirements and Phase 1 deliverables have not yet received formal approval. Do not begin implementation.
+On 2026-12-18 the project owner authorized V1 implementation in reviewed phases (Phase 0 baseline through Phase 10 verification). Work on one phase at a time and stop for owner review at the end of each. The current phase and progress are recorded in `docs/STATE.md`; decisions on the open specification items are D-034 to D-045 in `docs/DECISIONS.md`.

@@ -20,3 +20,4 @@ CLAUDE.md
 .cursorrules
 llms.txt
 *.log
+.local/
